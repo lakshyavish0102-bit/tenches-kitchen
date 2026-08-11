@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenchos Kitchen | Hasi Bhi, Svaad Bhi! | Cloud Kitchen Delivery</title>
+  <meta name="description" content="Order from Tenchos Kitchen — Hasi Bhi, Svaad Bhi! Fresh veg & non-veg dishes, pizzas, rolls, combos & shakes. Open 11 PM - 4 AM. Call 7566593793. Delivery ₹30." />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Brand -->
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div>
+          <div class="brand-name">Tenchos <span>Kitchen</span></div>
+          <div class="brand-tagline">
+            <span class="online-dot"></span>
+            Open 11 PM – 4 AM · Hasi Bhi, Svaad Bhi!
+          </div>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+
+        <!-- Phone -->
+        <div class="phone-badge">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <span style="display:block;font-size:10px;color:var(--text-light);">Order Hotline</span>
+            <span style="font-weight:700;">7566593793</span>
+          </div>
+        </div>
+
+        <!-- My Orders -->
+        <button id="openOrdersBtn" class="orders-btn" aria-label="My Orders">
+          <i class="fas fa-clock-rotate-left"></i>
+          <span>My Orders</span>
+          <span id="ordersBadgeCount" class="orders-badge-count hidden">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button id="openCartBtn" class="cart-btn" aria-label="View Cart">
+          <div style="position:relative;">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-badge-count hidden">0</span>
+          </div>
+          <span style="display:none;" id="cartLabel">Cart</span>
+          <span class="cart-badge-total" style="font-weight:700;">₹0</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Left: Text -->
+      <div>
+        <div class="hero-badge">
+          <i class="fas fa-heart" style="color:var(--orange);"></i>
+          Artisanal Kitchen · Crafted with Love
+        </div>
+
+        <h1>Homestyle Comfort,<br><span>Handcrafted for Late Nights</span></h1>
+
+        <p class="hero-desc">
+          Freshly prepared meals cooked with wholesome ingredients, authentic spices, and care. 
+          Enjoy gourmet comfort food delivered to your doorstep every night from 
+          <strong style="color:var(--deep-green);">11 PM to 4 AM</strong>.
+        </p>
+
+        <div class="info-pills">
+          <div class="info-pill">
+            <i class="fas fa-utensils"></i>
+            Freshly Made Order
+          </div>
+          <div class="info-pill">
+            <i class="fas fa-moon"></i>
+            Open 11 PM – 4 AM
+          </div>
+          <div class="info-pill">
+            <i class="fas fa-motorcycle"></i>
+            Flat Delivery ₹30
+          </div>
+          <div class="info-pill">
+            <i class="fas fa-headset"></i>
+            7566593793
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Featured card -->
+      <div class="hero-card">
+        <img src="images/paneer_chilli.png" alt="Paneer Chilli — Tenchos Kitchen Bestseller" />
+        <div class="hero-card-body">
+          <div>
+            <div class="hero-card-name">Paneer Chilli</div>
+            <div class="hero-card-sub">🔥 Bestseller · Crispy &amp; Spicy</div>
+          </div>
+          <button class="hero-add-btn" onclick="addToCart('v2')">
+            <i class="fas fa-plus"></i> ₹135
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Main Menu ────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <div>
+          <h2 class="section-title">Explore Our Menu</h2>
+          <p id="itemCountDisplay" class="item-count">Loading delicious items…</p>
+        </div>
+
+        <div class="toolbar-controls">
+
+          <!-- Search -->
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search paneer, chicken, pizza…"
+            />
+          </div>
+
+          <!-- Sort -->
+          <select id="sortSelect" class="sort-select">
+            <option value="popular">🔥 Most Popular</option>
+            <option value="rating">★ Top Rated</option>
+            <option value="price-low">₹ Low to High</option>
+            <option value="price-high">₹ High to Low</option>
+          </select>
+
+          <!-- Veg Toggle -->
+          <label class="veg-label">
+            <div class="veg-box">
+              <div class="veg-dot"></div>
+            </div>
+            Veg Only
+            <input type="checkbox" id="vegToggle" style="display:none;" />
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div id="categoriesContainer" class="categories-bar no-scrollbar">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="menu-grid">
+      <!-- Rendered by JS -->
+    </div>
+
+  </main>
+
+  <!-- ── Cart Overlay ─────────────────────────────────────────── -->
+  <div id="cartOverlay" class="cart-overlay hidden"></div>
+
+  <!-- ── Cart Drawer ──────────────────────────────────────────── -->
+  <aside id="cartDrawer" class="translate-x-full" aria-label="Shopping Cart">
+
+    <!-- Header -->
+    <div class="drawer-header">
+      <div class="drawer-title-row">
+        <div class="drawer-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div>
+          <div class="drawer-title">Your Order</div>
+          <div class="drawer-sub">Tenchos Kitchen · 11 PM – 4 AM</div>
+        </div>
+      </div>
+      <div class="drawer-actions">
+        <button id="clearCartBtn" class="clear-btn">Clear</button>
+        <button id="closeCartBtn" class="close-btn" aria-label="Close Cart">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Items -->
+    <div class="cart-items-list">
+      <!-- Empty -->
+      <div id="cartEmptyState" class="cart-empty-state">
+        <div class="cart-empty-icon">
+          <i class="fas fa-shopping-basket"></i>
+        </div>
+        <h4>Your cart is empty</h4>
+        <p>Add something delicious from the menu to get started!</p>
+      </div>
+
+      <!-- Items list -->
+      <div id="cartItemsContainer"></div>
+    </div>
+
+    <!-- Footer -->
+    <div id="cartBillDetails" class="cart-footer" style="display:none;">
+
+      <!-- Promo -->
+      <div class="promo-row">
+        <input
+          type="text"
+          id="couponInput"
+          class="promo-input"
+          placeholder="Promo code (e.g. TECHNO10)"
+        />
+        <button id="applyCouponBtn" class="promo-apply-btn">Apply</button>
+      </div>
+
+      <!-- Bill rows -->
+      <div class="bill-rows">
+        <div class="bill-row">
+          <span>Item Subtotal</span>
+          <span id="drawerSubtotal" class="value">₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Charge</span>
+          <span id="drawerDelivery" class="value">₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Taxes &amp; GST (5%)</span>
+          <span id="drawerTaxes" class="value">₹0</span>
+        </div>
+        <div id="drawerDiscountRow" class="bill-row discount hidden">
+          <span>Coupon Discount</span>
+          <span id="drawerDiscount" class="value">-₹0</span>
+        </div>
+        <div class="bill-total">
+          <span>Grand Total</span>
+          <span id="drawerGrandTotal" class="bill-total-amount">₹0</span>
+        </div>
+      </div>
+
+      <!-- Checkout -->
+      <button id="proceedCheckoutBtn" class="checkout-btn">
+        <span>Proceed to Checkout</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- ── Checkout Modal Overlay ───────────────────────────────── -->
+  <div id="checkoutModalOverlay" class="modal-overlay hidden"></div>
+
+  <!-- ── Checkout Modal ───────────────────────────────────────── -->
+  <div id="checkoutModal" class="hidden">
+    <div class="modal-box">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span><i class="fas fa-truck" style="margin-right:5px;"></i>Tenchos Kitchen Checkout</span>
+          <h3>Delivery Information</h3>
+        </div>
+        <button id="closeCheckoutBtn" class="close-btn" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="checkoutForm" class="checkout-form">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="checkoutName">Full Name <span class="required">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="checkoutName" class="form-input" required placeholder="Enter your name" />
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="checkoutPhone">Phone Number <span class="required">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="checkoutPhone" class="form-input" required placeholder="10-digit phone number" />
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label for="checkoutAddress">Delivery Address <span class="required">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-location-dot"></i>
+            <textarea id="checkoutAddress" class="form-textarea form-input" rows="3" required placeholder="Full address &amp; landmarks" style="padding-top:10px;"></textarea>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="form-group">
+          <label>Payment Method <span class="required">*</span></label>
+          <div class="payment-grid">
+
+            <input type="radio" name="paymentMethod" id="paymentCod" value="cod" class="payment-option" checked />
+            <label for="paymentCod" class="payment-label">
+              <div class="payment-label-top">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <span class="payment-radio-dot"></span>
+              </div>
+              <div class="payment-method-name">Cash on Delivery</div>
+              <div class="payment-method-sub">Pay cash upon arrival</div>
+            </label>
+
+            <input type="radio" name="paymentMethod" id="paymentOnline" value="online" class="payment-option" />
+            <label for="paymentOnline" class="payment-label" style="opacity:0.55;">
+              <div class="payment-label-top">
+                <i class="fas fa-credit-card" style="color:#60a5fa;"></i>
+                <span class="payment-radio-dot"></span>
+              </div>
+              <div class="payment-method-name">UPI / Card</div>
+              <div class="payment-method-sub">Online payment</div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary-box">
+          <div class="summary-box-header">
+            <span>Items Ordered</span>
+            <span>Summary</span>
+          </div>
+          <div id="checkoutSummaryItems"></div>
+          <div class="summary-total-row">
+            <span style="font-size:13px;font-weight:700;color:var(--text-dark);">Total Payable</span>
+            <span id="checkoutGrandTotalDisplay" class="summary-total-amount">₹0</span>
+          </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <button type="submit" class="submit-btn">
+          Confirm &amp; Place Order (COD)
+        </button>
+
+        <button type="button" id="whatsappCheckoutBtn" class="whatsapp-btn">
+          <i class="fab fa-whatsapp" style="font-size:18px;"></i> Order via WhatsApp Direct
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Success Modal ────────────────────────────────────────── -->
+  <div id="successModal" class="hidden">
+    <div class="success-box">
+
+      <div class="success-icon">
+        <i class="fas fa-check"></i>
+      </div>
+
+      <div class="success-label">Order Confirmed!</div>
+      <h3 class="success-title">Thank You!</h3>
+      <p class="success-desc">Your food is being freshly prepared at Tenchos Kitchen. Hasi Bhi, Svaad Bhi!</p>
+
+      <div class="order-details-card">
+        <div class="order-detail-row">
+          <span class="label">Order ID</span>
+          <span id="successOrderId" class="val order-id">#TK-1000</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="label">Name</span>
+          <span id="successCustomerName" class="val">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="label">Phone</span>
+          <span id="successCustomerPhone" class="val">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="label">Address</span>
+          <span id="successCustomerAddress" class="val">—</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="label">Payment</span>
+          <span id="successPaymentMethod" class="val payment">COD</span>
+        </div>
+        <div class="order-detail-row">
+          <span class="label">Total Paid</span>
+          <span id="successTotalAmount" class="val" style="color:var(--orange);font-size:15px;">₹0</span>
+        </div>
+      </div>
+
+      <!-- Tracker -->
+      <div class="tracker">
+        <div class="tracker-step done">
+          <div class="tracker-dot"><i class="fas fa-check"></i></div>
+          <span>Received</span>
+        </div>
+        <div class="tracker-line done"></div>
+        <div class="tracker-step active">
+          <div class="tracker-dot"><i class="fas fa-fire"></i></div>
+          <span>Cooking</span>
+        </div>
+        <div class="tracker-line"></div>
+        <div class="tracker-step">
+          <div class="tracker-dot"><i class="fas fa-motorcycle"></i></div>
+          <span>Delivery</span>
+        </div>
+      </div>
+
+      <button id="closeSuccessModalBtn" class="back-to-menu-btn">
+        Back to Menu
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ── Mobile Floating Cart ─────────────────────────────────── -->
+  <div id="mobileFloatingCart" class="mobile-cart-bar hidden-bar" style="display:none;">
+    <button id="mobileCartBtn" class="mobile-cart-btn">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="mobile-cart-count cart-badge-count">0</div>
+        <span>View Cart</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="cart-badge-total" style="font-size:16px;font-weight:800;">₹0</span>
+        <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ── Footer ───────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div>
+        <div class="brand">
+          <div class="brand-icon"><i class="fas fa-fire"></i></div>
+          <div class="brand-name">Tenchos <span>Kitchen</span></div>
+        </div>
+        <p class="footer-brand-desc">
+          Hasi Bhi, Svaad Bhi! Late-night cloud kitchen delivering fresh veg, non-veg, combos &amp; beverages from 11 PM to 4 AM.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Menu</h4>
+        <ul>
+          <li><a href="#">🥬 Veg Menu (13 Items)</a></li>
+          <li><a href="#">🍗 Non-Veg Menu (9 Items)</a></li>
+          <li><a href="#">🎁 Combo Deals (5 Combos)</a></li>
+          <li><a href="#">🥤 Beverages (5 Drinks)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kitchen Info</h4>
+        <ul>
+          <li><i class="fas fa-store"></i> Cloud Kitchen</li>
+          <li><i class="fas fa-phone"></i> 7566593793</li>
+          <li><i class="fas fa-clock"></i> 11:00 PM – 4:00 AM</li>
+          <li><i class="fas fa-motorcycle"></i> Delivery: ₹30</li>
+          <li><i class="fas fa-wallet"></i> Cash on Delivery</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Order Now</h4>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.6;margin-bottom:12px;">
+          Craving something delicious? Call us or order online!
+        </p>
+        <a href="tel:7566593793" class="footer-call-btn">
+          <i class="fas fa-headset"></i>
+          Call 7566593793
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Tenchos Kitchen — Hasi Bhi, Svaad Bhi! All rights reserved.</p>
+      <a href="admin.html"><i class="fas fa-lock" style="font-size:10px;margin-right:4px;"></i>Admin</a>
+    </div>
+  </footer>
+
+  <!-- ── My Orders Modal ────────────────────────────────────────── -->
+  <div id="myOrdersModalOverlay" class="modal-overlay hidden"></div>
+  <div id="myOrdersModal" class="hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span><i class="fas fa-history" style="margin-right:5px;"></i>Order History</span>
+          <h3>My Orders</h3>
+        </div>
+        <button id="closeOrdersBtn" class="close-btn" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="myOrdersList" style="padding:20px;max-height:450px;overflow-y:auto;">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Dish Details Modal ────────────────────────────────────────── -->
+  <div id="dishModalOverlay" class="modal-overlay hidden"></div>
+  <div id="dishDetailsModal" class="hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="dishModalTitle" style="font-family:'Lora',serif;font-size:18px;">Dish Details</h3>
+        <button id="closeDishModalBtn" class="close-btn" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div style="padding:20px;" class="dish-details-content">
+        <img id="dishModalImg" class="dish-details-img" src="" alt="Dish" />
+        <div class="dish-details-meta">
+          <div id="dishModalCategory" style="font-size:12px;color:var(--text-light);font-weight:600;"></div>
+          <div id="dishModalPrice" style="font-size:20px;font-weight:700;color:var(--orange);"></div>
+        </div>
+        <p id="dishModalDesc" style="font-size:13px;color:var(--text-mid);line-height:1.6;"></p>
+        <div class="dish-option-group">
+          <label>Spice Level</label>
+          <div class="option-chips" id="spiceOptions">
+            <button type="button" class="option-chip active" data-spice="Normal">Normal</button>
+            <button type="button" class="option-chip" data-spice="Medium Spicy">Medium Spicy 🔥</button>
+            <button type="button" class="option-chip" data-spice="Extra Spicy">Extra Spicy 🔥🔥</button>
+          </div>
+        </div>
+        <button id="dishModalAddBtn" class="checkout-btn" style="margin-top:10px;">
+          <i class="fas fa-plus"></i> Add to Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Floating Quick Actions ─────────────────────────────────── -->
+  <div class="floating-actions">
+    <a href="https://wa.me/917566593793?text=Hi%20Tenchos%20Kitchen,%20I%20want%20to%20place%20an%20order!" target="_blank" class="float-btn whatsapp" title="Chat on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:7566593793" class="float-btn call" title="Call Kitchen">
+      <i class="fas fa-phone-alt"></i>
+    </a>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

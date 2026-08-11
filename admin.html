@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Tenchos Kitchen</title>
+  <meta name="description" content="Tenchos Kitchen Admin Dashboard — Manage orders in real-time." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: { bg: '#090d16', card: '#121927', border: '#1e293b' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #090d16; color: #f3f4f6; }
+    h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Outfit', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #222f46; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+    .glass-header {
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .order-card {
+      background: rgba(18, 25, 39, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+    .order-card:hover {
+      border-color: rgba(249, 115, 22, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+    }
+
+    .column-scroll { max-height: calc(100vh - 220px); overflow-y: auto; }
+    .column-scroll::-webkit-scrollbar { width: 4px; }
+    .column-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-slide-in { animation: slideIn 0.35s ease-out; }
+
+    @keyframes newOrderPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+    }
+    .new-order-pulse { animation: newOrderPulse 2s ease-in-out 3; }
+
+    .login-card {
+      background: rgba(18, 25, 39, 0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body class="bg-[#090d16] text-slate-100 antialiased min-h-screen">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LOGIN SCREEN -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090d16]">
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-amber-500/8 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="login-card max-w-sm w-full rounded-3xl p-8 space-y-6 relative animate-slide-in">
+      <!-- Logo -->
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-orange-600 via-amber-500 to-orange-400 flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-orange-500/30 mb-4">
+          <i class="fas fa-fire"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-white font-heading">Tenchos Kitchen</h1>
+        <p class="text-xs text-slate-400 mt-1">Admin Dashboard — Enter password to access</p>
+      </div>
+
+      <!-- Password Form -->
+      <form id="loginForm" class="space-y-4">
+        <div class="relative">
+          <i class="fas fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter admin password"
+            required
+            autofocus
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-orange-500 transition-colors"
+          />
+        </div>
+        <div id="loginError" class="text-xs text-red-400 hidden">
+          <i class="fas fa-exclamation-circle mr-1"></i> Incorrect password. Please try again.
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm shadow-lg shadow-orange-500/25 transition-all"
+        >
+          <i class="fas fa-sign-in-alt mr-2"></i> Access Dashboard
+        </button>
+      </form>
+
+      <p class="text-center text-[11px] text-slate-500">
+        <a href="index.html" class="hover:text-orange-400 transition-colors"><i class="fas fa-arrow-left mr-1"></i> Back to Menu</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ADMIN DASHBOARD (hidden until login) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="dashboardScreen" class="hidden flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass-header">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white text-sm font-black shadow-md">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div>
+              <h1 class="text-lg font-bold text-white font-heading leading-tight">Tenchos Kitchen <span class="text-orange-400 text-xs font-semibold ml-1">ADMIN</span></h1>
+              <p class="text-[10px] text-slate-400">Real-time Order Management</p>
+            </div>
+          </div>
+
+          <!-- Stats & Controls -->
+          <div class="flex items-center gap-3">
+            <!-- Live Indicator -->
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Live Syncing</span>
+            </div>
+
+            <!-- Total Orders Badge -->
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
+              <i class="fas fa-receipt text-orange-400"></i>
+              <span>Total: <strong id="totalOrdersCount" class="text-white">0</strong></span>
+            </div>
+
+            <!-- Sound Toggle -->
+            <button
+              id="soundToggleBtn"
+              class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-orange-400 flex items-center justify-center transition-colors"
+              title="Toggle notification sound"
+            >
+              <i class="fas fa-volume-high" id="soundIcon"></i>
+            </button>
+
+            <!-- Logout Button -->
+            <button
+              id="logoutBtn"
+              class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-red-400 hover:bg-red-500/10 hover:border-red-500/30 text-xs font-bold transition-all"
+            >
+              <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kanban Board -->
+    <main class="flex-1 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+
+      <!-- Column Headers Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- New Orders Stat -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-orange-500/10 border border-orange-500/20">
+          <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400 text-xl">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">New Orders</p>
+            <p class="text-2xl font-extrabold text-orange-400 font-heading" id="statNew">0</p>
+          </div>
+        </div>
+        <!-- Preparing Stat -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 text-xl">
+            <i class="fas fa-fire-burner"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Preparing</p>
+            <p class="text-2xl font-extrabold text-blue-400 font-heading" id="statPreparing">0</p>
+          </div>
+        </div>
+        <!-- Out for Delivery Stat -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl">
+            <i class="fas fa-motorcycle"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Out for Delivery</p>
+            <p class="text-2xl font-extrabold text-purple-400 font-heading" id="statDelivery">0</p>
+          </div>
+        </div>
+        <!-- Delivered Stat -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
+            <i class="fas fa-circle-check"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Delivered</p>
+            <p class="text-2xl font-extrabold text-emerald-400 font-heading" id="statDelivered">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Kanban Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <!-- Column: New -->
+        <div class="rounded-2xl border border-orange-500/20 bg-slate-950/50 overflow-hidden">
+          <div class="p-4 border-b border-orange-500/20 bg-orange-500/5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-orange-500 animate-pulse"></span>
+              <h3 class="text-sm font-bold text-orange-400 font-heading uppercase tracking-wider">New</h3>
+            </div>
+            <span id="countNew" class="text-xs font-bold text-orange-400 bg-orange-500/20 px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="columnNew" class="column-scroll p-3 space-y-3 min-h-[200px]">
+            <!-- Order cards rendered here -->
+          </div>
+        </div>
+
+        <!-- Column: Preparing -->
+        <div class="rounded-2xl border border-blue-500/20 bg-slate-950/50 overflow-hidden">
+          <div class="p-4 border-b border-blue-500/20 bg-blue-500/5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+              <h3 class="text-sm font-bold text-blue-400 font-heading uppercase tracking-wider">Preparing</h3>
+            </div>
+            <span id="countPreparing" class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="columnPreparing" class="column-scroll p-3 space-y-3 min-h-[200px]">
+          </div>
+        </div>
+
+        <!-- Column: Out for Delivery -->
+        <div class="rounded-2xl border border-purple-500/20 bg-slate-950/50 overflow-hidden">
+          <div class="p-4 border-b border-purple-500/20 bg-purple-500/5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-purple-500"></span>
+              <h3 class="text-sm font-bold text-purple-400 font-heading uppercase tracking-wider">Out for Delivery</h3>
+            </div>
+            <span id="countDelivery" class="text-xs font-bold text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="columnDelivery" class="column-scroll p-3 space-y-3 min-h-[200px]">
+          </div>
+        </div>
+
+        <!-- Column: Delivered -->
+        <div class="rounded-2xl border border-emerald-500/20 bg-slate-950/50 overflow-hidden">
+          <div class="p-4 border-b border-emerald-500/20 bg-emerald-500/5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <h3 class="text-sm font-bold text-emerald-400 font-heading uppercase tracking-wider">Delivered</h3>
+            </div>
+            <span id="countDelivered" class="text-xs font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="columnDelivered" class="column-scroll p-3 space-y-3 min-h-[200px]">
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/50 text-center text-xs text-slate-500 py-4">
+      <p>Tenchos Kitchen Admin Panel — Real-time order management via Firebase</p>
+    </footer>
+
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <!-- Firebase Config (shared with main site) -->
+  <script src="js/firebase-config.js"></script>
+
+  <!-- Admin Dashboard Logic -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
